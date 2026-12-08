@@ -10,7 +10,7 @@ This repository contains the installation scripts for ***neovim, clangd, lazynvi
 
  - **Shell**: ***Bash***,
 
- - **Packages**: ***wget, unzip, git***
+ - **Packages**: ***wget, unzip, git***, and FUSE 2 (`libfuse2`) to run the Neovim AppImage
 
 
 
@@ -33,7 +33,7 @@ This repository contains the installation scripts for ***neovim, clangd, lazynvi
 3. Add, the executable path to the `bashrc`:
 
     ```bash
-    echo export PATH="$HOME/clangd-22.1.6/bin:$PATH" >> ~/.bashrc
+    echo export PATH="$HOME/clangd_22.1.6/bin:$PATH" >> ~/.bashrc
 
     source ~/.bashrc
     ```
@@ -72,6 +72,10 @@ This repository contains the installation scripts for ***neovim, clangd, lazynvi
     ```bash
     nvim --version
     ```
+
+> `nviminstall.sh` installs Neovim as an AppImage, and AppImages need FUSE 2 to run
+> (on Ubuntu the package is `libfuse2`, `libfuse2t64` on newer releases).
+> If `nvim` complains about FUSE, install that package, or run it with `nvim --appimage-extract-and-run`.
 ----
 
 ### LazyNeovim Installation & Setup:
@@ -87,6 +91,8 @@ This repository contains the installation scripts for ***neovim, clangd, lazynvi
     ```bash
     ./lazynvim.sh
     ```
+
+    The script is safe to re-run: it skips the clone if lazy.nvim is already present and does not append the config to `~/.config/nvim/init.lua` a second time.
 
 3. Open `nvim` and wait for the lazynvim packages to install.
 
